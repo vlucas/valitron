@@ -34,7 +34,7 @@ Valitron uses [Composer](http://getcomposer.org) to install and update:
 
 ```
 curl -s http://getcomposer.org/installer | php
-php composer.phar require vlucas/valitron
+php composer.phar require okbach/valitron
 ```
 
 The examples below use PHP 5.4 syntax, but Valitron works on PHP 5.3+.
@@ -55,6 +55,21 @@ if($v->validate()) {
     print_r($v->errors());
 }
 ```
+
+
+## AllowedFields Usage
+
+The `AllowedFields` method is used to restrict input data to a predefined set of fields.  
+If extra fields are detected, an error message will display the unexpected fields.
+
+### Example:
+```php
+$allowedKeys = ['name', 'email', 'phone_number', 'password'];
+$v->AllowedFields($allowedKeys);
+```
+
+
+
 
 Using this format, you can validate `$_POST` data directly and easily,
 and can even apply a rule like `required` to an array of fields:
