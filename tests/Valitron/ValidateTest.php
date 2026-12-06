@@ -2171,6 +2171,38 @@ class ValidateTest extends BaseTestCase
         }
     }
 
+    /**
+     * Rules that pass the value to a string builtin must fail validation (not
+     * throw a TypeError) when the submitted value is an array, e.g. field[]=x.
+     */
+    public function testStringRulesFailGracefullyOnArrayInput()
+    {
+        $rules = array(
+            array('alpha'),
+            array('alphaNum'),
+            array('ascii'),
+            array('regex', '/^[a-z]+$/'),
+            array('date'),
+            array('dateFormat', 'Y-m-d'),
+            array('dateBefore', '2050-01-01'),
+            array('dateAfter', '2000-01-01'),
+            array('creditCard'),
+        );
+
+        foreach ($rules as $rule) {
+            $v = new Validator(array('field' => array('x')));
+            call_user_func_array(array($v, 'rule'), array_merge(array($rule[0], 'field'), array_slice($rule, 1)));
+            $this->assertFalse($v->validate(), "Rule '{$rule[0]}' should fail on array input");
+        }
+    }
+
+    public function testListContainsFailsGracefullyOnScalarInput()
+    {
+        $v = new Validator(array('color' => 'red'));
+        $v->rule('listContains', 'color', 'red');
+        $this->assertFalse($v->validate());
+    }
+
     public function testInstanceOfValidWithString()
     {
         $v = new Validator(array('attributeName' => new stdClass()));
