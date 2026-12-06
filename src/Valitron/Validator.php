@@ -1165,15 +1165,14 @@ class Validator
         $identifier = array_shift($identifiers);
         // Glob match
         if ($identifier === '*') {
-            $values = array();
+            // Collect the parts and merge once at the end: calling array_merge()
+            // inside the loop re-copies the growing result each iteration (O(n^2)).
+            $parts = array();
             foreach ($data as $row) {
                 list($value, $multiple) = $this->getPart($row, $identifiers, $allow_empty);
-                if ($multiple) {
-                    $values = array_merge($values, $value);
-                } else {
-                    $values[] = $value;
-                }
+                $parts[] = $multiple ? $value : array($value);
             }
+            $values = $parts ? call_user_func_array('array_merge', $parts) : array();
             return array($values, true);
         } // Dead end, abort
         elseif ($identifier === null || ! isset($data[$identifier])) {
