@@ -2591,33 +2591,20 @@ class ValidateTest extends BaseTestCase
         $this->assertTrue($v->validate());
     }
 
-    /**
-     * @dataProvider dataProviderFor_testError
-     */
-    public function testError($expected, $input, $test, $message)
+    public function testErrorWithFieldPlaceholder()
     {
-        $v = new Validator(array('test' => $input));
-        $v->error('test', $message, $test);
+        $v = new Validator(array('test' => 'tweeet'));
+        $v->error('test', '{field} must be at least %d long', array(140));
 
-        $this->assertEquals(array('test' => array($expected)), $v->errors());
+        $this->assertEquals(array('test' => array('Test must be at least 140 long')), $v->errors());
     }
 
-    public function dataProviderFor_testError()
+    public function testErrorWithLiteralMessage()
     {
-        return array(
-            array(
-                'expected' => 'Test must be at least 140 long',
-                'input' => 'tweeet',
-                'test' => array(140),
-                'message' => '{field} must be at least %d long',
-            ),
-            array(
-                'expected' => 'Test must be between 1 and 140 characters',
-                'input' => array(1, 2, 3),
-                'test' => array(1, 140),
-                'message' => 'Test must be between %d and %d characters',
-            ),
-        );
+        $v = new Validator(array('test' => array(1, 2, 3)));
+        $v->error('test', 'Test must be between %d and %d characters', array(1, 140));
+
+        $this->assertEquals(array('test' => array('Test must be between 1 and 140 characters')), $v->errors());
     }
 
     public function testOptionalProvidedValid()
