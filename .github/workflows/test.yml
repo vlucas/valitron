@@ -6,6 +6,7 @@ jobs:
   test:
     runs-on: ${{ matrix.operating-system }}
     strategy:
+      fail-fast: false
       matrix:
         operating-system: ['ubuntu-latest']
         php-versions:
@@ -23,6 +24,8 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
+          tools: composer:v2
+          coverage: none
       - name: Cache composer packages
         id: composer-cache
         uses: actions/cache@v6
@@ -33,11 +36,13 @@ jobs:
             ${{ runner.os }}-php-${{ matrix.php-versions }}-
       - name: Validate composer configuration
         run: |
-          composer validate
+          composer validate --strict
       - name: Install dependencies
         run: |
-          composer install --no-progress
+          composer install --no-progress --prefer-dist --no-interaction
+      - name: Show PHPUnit version
+        run: |
+          ./vendor/bin/phpunit --version
       - name: Run tests
         run: |
           composer run-script test
-
