@@ -362,11 +362,27 @@ class Validator
     {
         if (!is_numeric($value)) {
             return false;
-        } elseif (function_exists('bccomp')) {
+        } elseif (function_exists('bccomp') && $this->isBcCompatibleNumber($params[0]) && $this->isBcCompatibleNumber($value)) {
             return !(bccomp($params[0], $value, 14) === 1);
         } else {
             return $params[0] <= $value;
         }
+    }
+
+    /**
+     * Determine whether a value is a well-formed number for use with BC Math.
+     *
+     * is_numeric() accepts formats that bcmath rejects, most notably scientific
+     * notation such as "1e3" and floats that stringify to it (e.g. "1.5E-7").
+     * Passing those to bccomp() throws a ValueError on PHP 8, so such values
+     * must fall back to a plain comparison instead.
+     *
+     * @param  mixed $value
+     * @return bool
+     */
+    protected function isBcCompatibleNumber($value)
+    {
+        return preg_match('/^[+-]?\d*\.?\d+$/', (string) $value) === 1;
     }
 
     /**
@@ -381,7 +397,7 @@ class Validator
     {
         if (!is_numeric($value)) {
             return false;
-        } elseif (function_exists('bccomp')) {
+        } elseif (function_exists('bccomp') && $this->isBcCompatibleNumber($params[0]) && $this->isBcCompatibleNumber($value)) {
             return !(bccomp($value, $params[0], 14) === 1);
         } else {
             return $params[0] >= $value;
