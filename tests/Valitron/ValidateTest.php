@@ -704,6 +704,49 @@ class ValidateTest extends BaseTestCase
         $this->assertFalse($v->validate());
     }
 
+    public function testMinWithScientificNotationValue()
+    {
+        // "1e3" is numeric per is_numeric() but not a well-formed bcmath
+        // number; it must not throw and must compare as 1000.
+        $v = new Validator(array('num' => '1e3'));
+        $v->rule('min', 'num', 1);
+        $this->assertTrue($v->validate());
+
+        $v = new Validator(array('num' => '1e3'));
+        $v->rule('min', 'num', 5000);
+        $this->assertFalse($v->validate());
+    }
+
+    public function testMaxWithScientificNotationValue()
+    {
+        $v = new Validator(array('num' => '1e3'));
+        $v->rule('max', 'num', 5000);
+        $this->assertTrue($v->validate());
+
+        $v = new Validator(array('num' => '1e3'));
+        $v->rule('max', 'num', 1);
+        $this->assertFalse($v->validate());
+    }
+
+    public function testBetweenWithScientificNotationValue()
+    {
+        $v = new Validator(array('num' => '1e3'));
+        $v->rule('between', 'num', array(1, 5000));
+        $this->assertTrue($v->validate());
+    }
+
+    public function testMinMaxWithScientificNotationBound()
+    {
+        // A tiny float bound stringifies to scientific notation (e.g. "1.0E-7").
+        $v = new Validator(array('num' => 5));
+        $v->rule('min', 'num', 0.0000001);
+        $this->assertTrue($v->validate());
+
+        $v = new Validator(array('num' => 5));
+        $v->rule('max', 'num', 0.0000001);
+        $this->assertFalse($v->validate());
+    }
+
     public function testBetweenInvalidValue()
     {
         $v = new Validator(array('num' => array(3)));
