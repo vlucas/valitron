@@ -940,6 +940,53 @@ class ValidateTest extends BaseTestCase
         $this->assertFalse($v->validate());
     }
 
+    public function testNestedWildcardCollectsAllValuesInOrder()
+    {
+        $seen = array();
+        $v = new Validator(array('matrix' => array(
+            array('a', 'b'),
+            array(),
+            array('c'),
+            array('k' => 'd', 'l' => 'e'),
+        )));
+        $v->addInstanceRule('record', function ($field, $value) use (&$seen) {
+            $seen[] = $value;
+            return true;
+        });
+        $v->rule('record', 'matrix.*.*');
+        $this->assertTrue($v->validate());
+        $this->assertEquals(array('a', 'b', 'c', 'd', 'e'), $seen);
+    }
+
+    public function testNestedWildcardWithSubKeyCollectsAllValuesInOrder()
+    {
+        $seen = array();
+        $v = new Validator(array('groups' => array(
+            array('items' => array(array('id' => 1), array('id' => 2))),
+            array('items' => array()),
+            array('items' => array(array('id' => 3))),
+        )));
+        $v->addInstanceRule('record', function ($field, $value) use (&$seen) {
+            $seen[] = $value;
+            return true;
+        });
+        $v->rule('record', 'groups.*.items.*.id');
+        $this->assertTrue($v->validate());
+        $this->assertEquals(array(1, 2, 3), $seen);
+    }
+
+    public function testNestedWildcardInvalidValueInLastRowFails()
+    {
+        $rows = array();
+        for ($i = 0; $i < 50; $i++) {
+            $rows[] = array($i, $i + 1);
+        }
+        $rows[] = array(1, 'not-an-integer');
+        $v = new Validator(array('matrix' => $rows));
+        $v->rule('integer', 'matrix.*.*');
+        $this->assertFalse($v->validate());
+    }
+
     public function testInInvalid()
     {
         $v = new Validator(array('color' => 'yellow'));
