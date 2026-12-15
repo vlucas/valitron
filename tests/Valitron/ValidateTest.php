@@ -1361,6 +1361,31 @@ class ValidateTest extends BaseTestCase
         $this->assertTrue($v->validate());
     }
 
+    /**
+     * @dataProvider trailingNewlineProvider
+     */
+    public function testTrailingNewlineIsInvalid($rule, $value, $params = array())
+    {
+        $v = new Validator(array('test' => $value));
+        call_user_func_array(array($v, 'rule'), array_merge(array($rule, 'test'), $params));
+        $this->assertTrue($v->validate(), 'control value should pass');
+
+        $v = new Validator(array('test' => $value . "\n"));
+        call_user_func_array(array($v, 'rule'), array_merge(array($rule, 'test'), $params));
+        $this->assertFalse($v->validate());
+    }
+
+    public static function trailingNewlineProvider()
+    {
+        return array(
+            array('alpha', 'abc'),
+            array('alphaNum', 'admin'),
+            array('slug', 'my-slug'),
+            array('integer', '123', array(true)),
+            array('integer', '-1', array(true)),
+        );
+    }
+
     public function testAlphaDashInvalid()
     {
         $v = new Validator(array('test' => 'abc-123_DEF $%^'));
