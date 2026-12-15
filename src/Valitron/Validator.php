@@ -261,7 +261,7 @@ class Validator
     {
         if (isset($params[0]) && (bool)$params[0]) {
             //strict mode
-            return preg_match('/^([0-9]|-[1-9]|-?[1-9][0-9]*)$/i', $value);
+            return preg_match('/^([0-9]|-[1-9]|-?[1-9][0-9]*)$/iD', $value);
         }
 
         return filter_var($value, \FILTER_VALIDATE_INT) !== false;
@@ -710,7 +710,7 @@ class Validator
         if (is_array($value)) {
             return false;
         }
-        return preg_match('/^([a-z])+$/i', $value);
+        return preg_match('/^([a-z])+$/iD', $value);
     }
 
     /**
@@ -725,7 +725,7 @@ class Validator
         if (is_array($value)) {
             return false;
         }
-        return preg_match('/^([a-z0-9])+$/i', $value);
+        return preg_match('/^([a-z0-9])+$/iD', $value);
     }
 
     /**
@@ -740,7 +740,7 @@ class Validator
         if (is_array($value)) {
             return false;
         }
-        return preg_match('/^([-a-z0-9_-])+$/i', $value);
+        return preg_match('/^([-a-z0-9_-])+$/iD', $value);
     }
 
     /**
