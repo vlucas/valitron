@@ -971,11 +971,6 @@ class Validator
                 $isInstanceOf = true;
             }
         }
-        if (is_string($value)) {
-            if (is_string($params[0]) && get_class($value) === $params[0]) {
-                $isInstanceOf = true;
-            }
-        }
 
         return $isInstanceOf;
     }

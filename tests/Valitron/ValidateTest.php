@@ -2210,6 +2210,13 @@ class ValidateTest extends BaseTestCase
         $this->assertTrue($v->validate());
     }
 
+    public function testInstanceOfInvalidWithStringValue()
+    {
+        $v = new Validator(array('attributeName' => 'stdClass'));
+        $v->rule('instanceOf', 'attributeName', 'stdClass');
+        $this->assertFalse($v->validate());
+    }
+
     public function testInstanceOfValidAltSyntax()
     {
         $v = new Valitron\Validator(array('date' => new \DateTime()));
