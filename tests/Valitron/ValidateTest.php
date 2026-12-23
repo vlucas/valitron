@@ -2171,6 +2171,18 @@ class ValidateTest extends BaseTestCase
         }
     }
 
+    public function testCreditCardOfAnotherTypeIsInvalid()
+    {
+        $visa = 4539511619543489;
+        $mastercard = 5162057048081965;
+
+        foreach (array('visa' => $mastercard, 'mastercard' => $visa, 'invalidCardName' => $visa) as $type => $number) {
+            $v = new Validator(array('test' => $number));
+            $v->rule('creditCard', 'test', $type);
+            $this->assertFalse($v->validate());
+        }
+    }
+
     /**
      * Rules that pass the value to a string builtin must fail validation (not
      * throw a TypeError) when the submitted value is an array, e.g. field[]=x.
