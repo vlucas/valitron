@@ -916,7 +916,7 @@ class Validator
         };
 
         if ($numberIsValid()) {
-            if (!isset($cards)) {
+            if (!isset($cards) && !isset($cardType)) {
                 return true;
             } else {
                 $cardRegex = array(
