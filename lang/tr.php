@@ -14,6 +14,8 @@ return array(
     'in'            => "geçersiz değer içeriyor",
     'notIn'         => "geçersiz değer içeriyor",
     'ip'            => "geçerli bir IP adresi değil",
+    'ipv4'          => "geçerli bir IPv4 adresi değil",
+    'ipv6'          => "geçerli bir IPv6 adresi değil",
     'email'         => "geçerli bir eposta adresi değil",
     'url'           => "bir URL değil",
     'urlActive'     => "aktif bir alan adı olmalı",
@@ -31,5 +33,10 @@ return array(
     'creditCard'    => "geçerli bir kredi kartı numarası olmalı",
     "lengthMin"     => "%d karakterden fazla içermeli",
     "lengthMax"     => "%d karakterden az içermeli",
-    "instanceOf"    => "bunun bir örneği olmalı '%s'"
+    "instanceOf"    => "bunun bir örneği olmalı '%s'",
+    'containsUnique' => "yalnızca benzersiz öğeler içermeli",
+    'requiredWith'   => "gerekli",
+    'requiredWithout'=> "gerekli",
+    'subset'         => "listede olmayan bir öğe içeriyor",
+    'arrayHasKeys'   => "gerekli tüm anahtarları içermiyor"
 );
