@@ -14,6 +14,8 @@ return array(
     'in'            => "yalnış dəyər ehtiva edir",
     'notIn'         => "yalnış dəyər ehtiva edir",
     'ip'            => "düzgün IP ünvanı deyil",
+    'ipv4'          => "düzgün IPv4 ünvanı deyil",
+    'ipv6'          => "düzgün IPv6 ünvanı deyil",
     'email'         => "düzgün email ünvanı deyil",
     'url'           => "URL deyil",
     'urlActive'     => "aktiv domain olmalıdır",
@@ -31,5 +33,10 @@ return array(
     'creditCard'    => "kredir kart nömrəsi olmalıdır",
     "lengthMin"     => "%d -dən çox sinvol olmalıdır",
     "lengthMax"     => "%d -dən az sinvol olmalıdır",
-	"instanceOf"    => "'%s' əvəzinə olmalıdır"
+	"instanceOf"    => "'%s' əvəzinə olmalıdır",
+    'containsUnique' => "yalnız unikal elementlərdən ibarət olmalıdır",
+    'requiredWith'   => "mütləqdir",
+    'requiredWithout'=> "mütləqdir",
+    'subset'         => "siyahıda olmayan element ehtiva edir",
+    'arrayHasKeys'   => "tələb olunan bütün açarları ehtiva etmir"
 );
